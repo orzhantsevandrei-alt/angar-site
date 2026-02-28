@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ангар — территория ремонта | Автосервис в Находке</title>
+  <meta name="description" content="Автосервис «Ангар — территория ремонта» в Находке. Полный цикл ремонта любых авто, грузовиков и спецтехники. Поиск и подбор автозапчастей. Телефон: 8 963 516-30-31.">
+
+  <style>
+    :root {
+      --bg-main: #020617;
+      --bg-elevated: #020818;
+      --bg-soft: #030712;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --accent: #22c55e;
+      --accent-soft: #4ade80;
+      --accent-alt: #38bdf8;
+      --border-subtle: #111827;
+      --border-strong: #1f2937;
+      --glow-accent: 0 0 25px rgba(34, 197, 94, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(34, 197, 94, 0.18), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(15, 23, 42, 0.9), #020617);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 14px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-transform: lowercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent-alt));
+      transition: width 0.18s ease-out;
+    }
+
+    .nav a:hover {
+      color: var(--text-main);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-phone {
+      font-size: 13px;
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.18), transparent 55%);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .header-phone:hover {
+      box-shadow: var(--glow-accent);
+    }
+
+    .hero {
+      padding: 44px 0 32px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-soft);
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      max-width: 580px;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin-bottom: 22px;
+      font-size: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .hero-list li {
+      padding-left: 22px;
+      position: relative;
+      color: #e5fbe9;
+    }
+
+    .hero-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-soft), var(--accent));
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition:
+        background 0.16s ease-out,
+        color 0.16s ease-out,
+        border-color 0.16s ease-out,
+        box-shadow 0.18s ease-out,
+        transform 0.08s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #022c22;
+      font-weight: 600;
+      box-shadow: var(--glow-accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      border-color: #374151;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-alt);
+      color: var(--accent-alt);
+    }
+
+    .btn.full {
+      width: 100%;
+    }
+
+    .hero-side {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-image-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 22px 60px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 1);
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px 12px;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.96), rgba(2, 6, 23, 0.2));
+    }
+
+    .hero-card-overlay h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-overlay p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-phone {
+      display: inline-flex;
+      font-weight: 600;
+      color: var(--accent-soft);
+      text-decoration: none;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .hero-card-phone::before {
+      content: "●";
+      font-size: 9px;
+      color: #22c55e;
+      margin-right: 6px;
+    }
+
+    .hero-card-phone:hover {
+      text-decoration: underline;
+    }
+
+    .hero-city {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-alt {
+      position: relative;
+    }
+
+    .section-alt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 1));
+      z-index: -1;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+
+    .section-image-wrap {
+      margin: 14px 0 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 64, 175, 0.45);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent 70%);
+    }
+
+    .section-image {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .cards-grid.two {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.5), transparent 60%),
+                  linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 1));
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 16px 16px 14px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .card ul li {
+      margin-bottom: 5px;
+      padding-left: 16px;
+      position: relative;
+      color: #e5e7eb;
+    }
+
+    .card ul li::before {
+      content: "─";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-alt);
+      opacity: 0.8;
+    }
+
+    .fleet-inner {
+      display: flex;
+      gap: 24px;
+    }
+
+    .fleet-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contacts-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .contacts-list {
+      list-style: none;
+      font-size: 14px;
+      margin: 10px 0 16px;
+    }
+
+    .contacts-list li {
+      margin-bottom: 6px;
+    }
+
+    .contacts-list span {
+      color: var(--text-soft);
+      margin-right: 6px;
+    }
+
+    .contacts-list a {
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .contacts-list a:hover {
+      text-decoration: underline;
+    }
+
+    .contacts-note {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .contacts-box {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      padding: 16px 16px 14px;
+      font-size: 14px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.9);
+    }
+
+    .contacts-box .btn + .btn {
+      margin-top: 6px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-strong);
+      padding: 16px 0 18px;
+      background: rgba(2, 6, 23, 0.98);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .footer-contacts a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      display: block;
+    }
+
+    .footer-contacts a:hover {
+      color: var(--accent-soft);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-side {
+        justify-content: flex-start;
+      }
+
+      .contacts-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .header-inner {
+        gap: 10px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .fleet-content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 32px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .section h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-main">Ангар</span>
+        <span class="logo-sub">территория ремонта</span>
+      </div>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#advantages">Почему мы</a>
+        <a href="#fleet">Любая техника</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:89635163031">8 963 516‑30‑31</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Ангар — <span>территория ремонта</span> в Находке</h1>
+        <p class="hero-subtitle">
+          Полный цикл ремонта легковых авто, грузовых машин и спецтехники любых марок.
+          Подбираем и находим любые автозапчасти под ваш запрос.
+        </p>
+        <ul class="hero-list">
+          <li>Полный спектр ремонтных работ</li>
+          <li>Обслуживаем любые марки автомобилей</li>
+          <li>Ремонт спецтехники и грузового транспорта</li>
+          <li>Поиск и поставка любых автозапчастей</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="tel:89635163031" class="btn btn-primary">Позвонить мастеру</a>
+          <a href="https://t.me/+79635163031" class="btn btn-secondary">Написать в Telegram</a>
+        </div>
+        <p class="hero-note">Звонок или сообщение напрямую в бокс без посредников. Уточняйте время и загруженность.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-image-card">
+          <img src="angar-hero.png" alt="Автосервис Ангар — территория ремонта в Находке" class="hero-image">
+          <div class="hero-card-overlay">
+            <h3>Быстрая запись</h3>
+            <p>Позвоните или напишите — сориентируем по срокам и стоимости ремонта.</p>
+            <a href="tel:89635163031" class="hero-card-phone">8 963 516‑30‑31</a>
+            <p class="hero-city">г. Находка</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Наши услуги</h2>
+      <p class="section-subtitle">Выполняем полный цикл ремонта и обслуживания вашего транспорта.</p>
+
+      <div class="section-image-wrap">
+        <img src="box-interior.png" alt="Ремонтный бокс автосервиса Ангар" class="section-image">
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Диагностика и обслуживание</h3>
+          <ul>
+            <li>Комплексная диагностика узлов и агрегатов</li>
+            <li>Плановое ТО, замена масел и фильтров</li>
+            <li>Проверка подвески, тормозной системы, рулевого управления</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Двигатель и трансмиссия</h3>
+          <ul>
+            <li>Ремонт и замена ДВС</li>
+            <li>Ремонт МКПП и АКПП</li>
+            <li>Замена сцепления, приводов, карданов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Ходовая часть</h3>
+          <ul>
+            <li>Ремонт подвески и амортизаторов</li>
+            <li>Рулевые рейки, рычаги, шаровые опоры</li>
+            <li>Замена ступиц, подшипников, сайлентблоков</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Тормозная система</h3>
+          <ul>
+            <li>Ремонт и замена суппортов</li>
+            <li>Замена колодок и дисков</li>
+            <li>Прокачка и диагностика тормозов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Электрика и электроника</h3>
+          <ul>
+            <li>Диагностика электрики</li>
+            <li>Ремонт проводки и блоков управления</li>
+            <li>Установка дополнительного оборудования</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Кузов и доп. работы</h3>
+          <ul>
+            <li>Кузовные и сварочные работы</li>
+            <li>Подготовка к техосмотру</li>
+            <li>Индивидуальные задачи под ваш запрос</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fleet" class="section section-alt">
+    <div class="container fleet-inner">
+      <div class="fleet-content">
+        <div>
+          <h2>Ремонтируем любые марки и технику</h2>
+          <p class="section-subtitle">
+            Работаем с легковыми авто, коммерческим транспортом, грузовыми машинами и спецтехникой.
+          </p>
+          <ul class="fleet-list">
+            <li>Легковые автомобили любых марок</li>
+            <li>Микроавтобусы и малотоннажный коммерческий транспорт</li>
+            <li>Грузовые автомобили</li>
+            <li>Спецтехника (стройтехника, коммунальная, погрузчики и др.)</li>
+          </ul>
+        </div>
+        <div class="section-image-wrap">
+          <img src="trucks.png" alt="Грузовые автомобили и спецтехника в автосервисе" class="section-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Поиск и подбор автозапчастей</h2>
+      <p class="section-subtitle">
+        Ищем любые автозапчасти под ваш автомобиль или спецтехнику: оригинал и качественные аналоги.
+      </p>
+
+      <div class="section-image-wrap">
+        <img src="parts.png" alt="Автозапчасти для любых автомобилей и спецтехники" class="section-image">
+      </div>
+
+      <div class="cards-grid two">
+        <div class="card">
+          <h3>Что делаем</h3>
+          <ul>
+            <li>Подбор запчастей по VIN</li>
+            <li>Поиск редких и дефицитных позиций</li>
+            <li>Несколько вариантов по цене и срокам</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Как это удобно вам</h3>
+          <ul>
+            <li>Вам не нужно искать и сравнивать самому</li>
+            <li>Сразу считаем стоимость ремонта с запчастями</li>
+            <li>Работаем с проверенными поставщиками</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages" class="section section-alt">
+    <div class="container">
+      <h2>Почему выбирают «Ангар — территория ремонта»</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Полный цикл работ</h3>
+          <p>От диагностики и подбора запчастей до ремонта и финальной проверки автомобиля.</p>
+        </div>
+        <div class="card">
+          <h3>Любой транспорт</h3>
+          <p>Работаем с любыми марками авто, а также с грузовыми машинами и спецтехникой.</p>
+        </div>
+        <div class="card">
+          <h3>Прямой контакт с мастером</h3>
+          <p>Общение без лишних звеньев: сразу получаете ответы по срокам и стоимости.</p>
+        </div>
+        <div class="card">
+          <h3>Честный подход</h3>
+          <p>Объясняем, что и почему нужно делать, показываем детали и согласуем работы заранее.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="section">
+    <div class="container contacts-inner">
+      <div class="contacts-info">
+        <h2>Контакты</h2>
+        <p class="section-subtitle">Позвоните или напишите, чтобы записаться на диагностику или ремонт.</p>
+        <ul class="contacts-list">
+          <li><span>Телефон:</span> <a href="tel:89635163031">8 963 516‑30‑31</a></li>
+          <li><span>Telegram:</span> <a href="https://t.me/+79635163031">написать в чат</a></li>
+          <li><span>Город:</span> Находка</li>
+          <li><span>Режим работы:</span> Пн–Сб, 9:00–18:00</li>
+          <li><span>Название сервиса:</span> «Ангар — территория ремонта»</li>
+        </ul>
+        <p class="contacts-note">
+          Уточняйте по телефону или в Telegram доступные окна и возможность срочного ремонта.
+        </p>
+      </div>
+      <div class="contacts-box">
+        <h3>Быстрая запись</h3>
+        <p>Опишите проблему, марку и модель авто или спецтехники — подскажем, как лучше поступить.</p>
+        <a href="tel:89635163031" class="btn btn-primary full">Позвонить сейчас</a>
+        <a href="https://t.me/+79635163031" class="btn btn-secondary full">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ангар — территория ремонта</strong>
+        <p>Автосервис полного цикла в г. Находка.</p>
+      </div>
+      <div class="footer-contacts">
+        <a href="tel:89635163031">8 963 516‑30‑31</a>
+        <p>г. Находка</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
